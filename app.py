@@ -6,6 +6,7 @@ Uses per-session gr.State so concurrent users never share or overwrite datasets.
 """
 
 import tempfile
+import os
 from typing import Any, List, Optional, Tuple
 
 import gradio as gr
@@ -613,4 +614,10 @@ with gr.Blocks(title="DataLens — Automated Data Analysis Platform") as demo:
 
 
 if __name__ == "__main__":
-    demo.launch(theme=gr.themes.Soft())
+    port = int(os.environ.get("PORT", 7860))
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=port,
+        ssr_mode=False,
+        theme=gr.themes.Soft(),
+    )
